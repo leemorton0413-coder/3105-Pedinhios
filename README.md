@@ -118,3 +118,4 @@ Original portions of 3105 are distributed under the [GNU General Public License 
 ### Limited compatibility build
 
 This ZIP recognizes iOS 18.7.10 build `22H374` for ordinary app-level use only. Kernel exploitation is disabled because compatibility has not been verified on that build. Features requiring kernel access or sandbox escape are not guaranteed to work.
+
