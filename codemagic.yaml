@@ -3,21 +3,28 @@ workflows:
     name: Build Unsigned IPA
     instance_type: mac_mini_m2
     scripts:
-      - name: Build unsigned archive
+      - name: Build unsigned app
         script: |
+          set -e
           xcodebuild -project ThreeOneOSFive.xcodeproj \
             -scheme 3105 \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath build/3105.xcarchive \
-            archive \
+            -derivedDataPath "$CM_BUILD_DIR/DerivedData" \
+            build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
-      - name: Package IPA
+      - name: Package ZIP
         script: |
-          mkdir -p build/Payload
-          cp -r build/3105.xcarchive/Products/Applications/*.app build/Payload/
-          cd build && zip -r 3105-unsigned.ipa Payload
+          set -e
+          APP_PATH=$(find "$CM_BUILD_DIR/DerivedData" -name "*.app" -type d | head -n 1)
+          echo "Found app at: $APP_PATH"
+          test -n "$APP_PATH"
+          mkdir -p "$CM_BUILD_DIR/Payload"
+          cp -R "$APP_PATH" "$CM_BUILD_DIR/Payload/"
+          cd "$CM_BUILD_DIR"
+          zip -r 3105-unsigned.zip Payload
+          ls -lh "$CM_BUILD_DIR/3105-unsigned.zip"
     artifacts:
-      - build/3105-unsigned.zip
+      - 3105-unsigned.zip
