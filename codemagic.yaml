@@ -20,4 +20,4 @@ workflows:
           cp -r build/3105.xcarchive/Products/Applications/*.app build/Payload/
           cd build && zip -r 3105-unsigned.ipa Payload
     artifacts:
-      - build/3105-unsigned.ipa
+      - build/3105-unsigned.zip
